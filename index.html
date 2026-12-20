@@ -1,0 +1,517 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BusinessPro | Digital Agency</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Arial, sans-serif;
+    scroll-behavior: smooth;
+}
+
+body {
+    background: #080d1b;
+    color: white;
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 22px 8%;
+    background: #0d1427;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    border-bottom: 1px solid #ffffff12;
+}
+
+.logo {
+    font-size: 25px;
+    font-weight: 800;
+}
+
+.logo span {
+    color: #a78bfa;
+}
+
+nav {
+    display: flex;
+    gap: 30px;
+}
+
+nav a {
+    color: #d0d5e5;
+    text-decoration: none;
+    font-size: 14px;
+    transition: .3s;
+}
+
+nav a:hover {
+    color: #a78bfa;
+}
+
+.menu-btn {
+    display: none;
+    background: none;
+    color: white;
+    border: 0;
+    font-size: 28px;
+    cursor: pointer;
+}
+
+.hero {
+    min-height: 620px;
+    padding: 110px 8%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 45px;
+    background:
+    radial-gradient(circle at 80% 30%, #6136ad55, transparent 35%),
+    linear-gradient(120deg, #0b1224, #111b36);
+}
+
+.hero-content {
+    max-width: 600px;
+}
+
+.tag {
+    color: #c4b5fd;
+    background: #8b5cf622;
+    padding: 10px 17px;
+    border-radius: 30px;
+    display: inline-block;
+    margin-bottom: 25px;
+    font-size: 13px;
+}
+
+.hero h1 {
+    font-size: clamp(40px, 6vw, 65px);
+    line-height: 1.12;
+    margin-bottom: 24px;
+}
+
+.hero h1 span {
+    color: #a78bfa;
+}
+
+.hero p {
+    color: #b6bfd3;
+    font-size: 17px;
+    line-height: 1.8;
+    margin-bottom: 32px;
+}
+
+.btn {
+    display: inline-block;
+    padding: 15px 26px;
+    border-radius: 9px;
+    text-decoration: none;
+    background: linear-gradient(100deg, #8b5cf6, #6366f1);
+    color: white;
+    font-weight: bold;
+    transition: .3s;
+}
+
+.btn:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 30px #8b5cf655;
+}
+
+.hero-art {
+    width: 380px;
+    height: 380px;
+    flex-shrink: 0;
+    border-radius: 35px;
+    background: linear-gradient(135deg, #8b5cf6, #222b55 60%, #111827);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    box-shadow: 0 25px 80px #8b5cf633;
+    transform: rotate(3deg);
+}
+
+.art-inner {
+    width: 80%;
+    height: 80%;
+    border: 1px solid #ffffff55;
+    border-radius: 25px;
+    background: #ffffff12;
+    backdrop-filter: blur(10px);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
+}
+
+.art-icon {
+    font-size: 85px;
+}
+
+.art-inner h2 {
+    font-size: 27px;
+}
+
+section {
+    padding: 90px 8%;
+}
+
+.section-title {
+    text-align: center;
+    margin-bottom: 50px;
+}
+
+.section-title h2 {
+    font-size: 38px;
+    margin-bottom: 15px;
+}
+
+.section-title p {
+    color: #aab4c9;
+}
+
+.about {
+    text-align: center;
+    background: #0c1428;
+}
+
+.about-text {
+    max-width: 750px;
+    margin: auto;
+    color: #b6bfd3;
+    line-height: 1.9;
+    font-size: 17px;
+}
+
+.services-grid, .projects-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.card {
+    background: #111c35;
+    border: 1px solid #ffffff12;
+    border-radius: 18px;
+    padding: 35px 28px;
+    transition: .3s;
+}
+
+.card:hover {
+    transform: translateY(-9px);
+    border-color: #8b5cf6;
+}
+
+.card-icon {
+    font-size: 38px;
+    margin-bottom: 23px;
+}
+
+.card h3 {
+    font-size: 21px;
+    margin-bottom: 14px;
+}
+
+.card p {
+    color: #aab4c9;
+    line-height: 1.8;
+}
+
+.projects {
+    background: #0c1428;
+}
+
+.project-card {
+    border-radius: 18px;
+    overflow: hidden;
+    background: #111c35;
+    border: 1px solid #ffffff12;
+    transition: .3s;
+}
+
+.project-card:hover {
+    transform: translateY(-7px);
+}
+
+.project-image {
+    height: 190px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 65px;
+}
+
+.project-one {
+    background: linear-gradient(135deg, #343a9b, #8b5cf6);
+}
+
+.project-two {
+    background: linear-gradient(135deg, #087f8c, #34d399);
+}
+
+.project-three {
+    background: linear-gradient(135deg, #9b4c32, #f59e0b);
+}
+
+.project-info {
+    padding: 25px;
+}
+
+.project-info p {
+    color: #aab4c9;
+    margin-top: 10px;
+    line-height: 1.7;
+}
+
+.contact {
+    text-align: center;
+    background:
+    radial-gradient(circle at 50% 100%, #6536b455, transparent 50%),
+    #0b1224;
+}
+
+.contact p {
+    color: #b6bfd3;
+    margin: 18px 0 30px;
+}
+
+.contact-buttons {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.email-btn {
+    background: transparent;
+    border: 1px solid #a78bfa;
+}
+
+footer {
+    padding: 27px;
+    background: #070b16;
+    text-align: center;
+    color: #929bb0;
+    border-top: 1px solid #ffffff12;
+}
+
+@media(max-width: 850px) {
+    .hero {
+        flex-direction: column;
+        text-align: center;
+        padding-top: 75px;
+    }
+
+    .hero-art {
+        width: 290px;
+        height: 290px;
+    }
+
+    .services-grid, .projects-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media(max-width: 600px) {
+    header {
+        padding: 18px 6%;
+    }
+
+    .menu-btn {
+        display: block;
+    }
+
+    nav {
+        display: none;
+        position: absolute;
+        top: 70px;
+        left: 0;
+        width: 100%;
+        background: #0d1427;
+        flex-direction: column;
+        padding: 25px;
+        gap: 22px;
+    }
+
+    nav.active {
+        display: flex;
+    }
+
+    .services-grid, .projects-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .hero {
+        padding: 75px 6%;
+    }
+
+    section {
+        padding: 65px 6%;
+    }
+
+    .section-title h2 {
+        font-size: 30px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">Business<span>Pro.</span></div>
+
+    <button class="menu-btn" onclick="toggleMenu()">☰</button>
+
+    <nav id="navigation">
+        <a href="#home" onclick="closeMenu()">Home</a>
+        <a href="#about" onclick="closeMenu()">About</a>
+        <a href="#services" onclick="closeMenu()">Services</a>
+        <a href="#projects" onclick="closeMenu()">Projects</a>
+        <a href="#contact" onclick="closeMenu()">Contact</a>
+    </nav>
+</header>
+
+<div class="hero" id="home">
+    <div class="hero-content">
+        <div class="tag">✦ YOUR DIGITAL GROWTH PARTNER</div>
+
+        <h1>We Build Ideas Into <span>Digital Success.</span></h1>
+
+        <p>
+            Helping businesses grow with modern websites,
+            creative designs and smart digital solutions.
+        </p>
+
+        <a href="#contact" class="btn">Let's Get Started →</a>
+    </div>
+
+    <div class="hero-art">
+        <div class="art-inner">
+            <div class="art-icon">💻</div>
+            <h2>Think. Create. Grow.</h2>
+            <p>Digital Excellence</p>
+        </div>
+    </div>
+</div>
+
+<section class="about" id="about">
+    <div class="section-title">
+        <h2>About BusinessPro</h2>
+        <p>Creative thinking. Professional solutions.</p>
+    </div>
+
+    <p class="about-text">
+        BusinessPro is a demonstration digital agency concept
+        focused on creating modern online experiences.
+        Our goal is to help businesses establish a strong
+        digital presence through beautiful and responsive
+        website designs.
+    </p>
+</section>
+
+<section id="services">
+    <div class="section-title">
+        <h2>Our Services</h2>
+        <p>Solutions designed to move your business forward.</p>
+    </div>
+
+    <div class="services-grid">
+        <div class="card">
+            <div class="card-icon">🎨</div>
+            <h3>Web Design</h3>
+            <p>Beautiful, modern and user-friendly website designs.</p>
+        </div>
+
+        <div class="card">
+            <div class="card-icon">💻</div>
+            <h3>Web Development</h3>
+            <p>Responsive websites that work across different devices.</p>
+        </div>
+
+        <div class="card">
+            <div class="card-icon">🚀</div>
+            <h3>Digital Solutions</h3>
+            <p>Creative digital experiences for growing businesses.</p>
+        </div>
+    </div>
+</section>
+
+<section class="projects" id="projects">
+    <div class="section-title">
+        <h2>Our Projects</h2>
+        <p>Explore our sample design concepts.</p>
+    </div>
+
+    <div class="projects-grid">
+        <div class="project-card">
+            <div class="project-image project-one">🏢</div>
+            <div class="project-info">
+                <h3>Corporate Website</h3>
+                <p>A modern business website concept.</p>
+            </div>
+        </div>
+
+        <div class="project-card">
+            <div class="project-image project-two">🍽️</div>
+            <div class="project-info">
+                <h3>Restaurant Website</h3>
+                <p>A stylish restaurant website concept.</p>
+            </div>
+        </div>
+
+        <div class="project-card">
+            <div class="project-image project-three">🛍️</div>
+            <div class="project-info">
+                <h3>Online Store</h3>
+                <p>A creative online shopping website concept.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="contact" id="contact">
+    <div class="section-title">
+        <h2>Let's Work Together</h2>
+        <p>Have a project in mind? We'd love to hear from you.</p>
+    </div>
+
+    <div class="contact-buttons">
+        <a class="btn"
+           href="https://wa.me/923351120715"
+           target="_blank">
+           WhatsApp Us
+        </a>
+
+        <a class="btn email-btn"
+           href="mailto:dmtdyno@gmail.com">
+           Email Us
+        </a>
+    </div>
+</section>
+
+<footer>
+    <p>© 2026 BusinessPro. All Rights Reserved.</p>
+    <p style="margin-top:10px">Designed with creativity ✦</p>
+</footer>
+
+<script>
+function toggleMenu() {
+    document.getElementById("navigation").classList.toggle("active");
+}
+
+function closeMenu() {
+    document.getElementById("navigation").classList.remove("active");
+}
+</script>
+
+</body>
+</html>
